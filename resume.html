@@ -6,17 +6,18 @@
 <title>Dalton Berry resume</title>
 <meta name="claude:search" content="A one-page printable resume for a technology consultant, shown as a white letter-size sheet on a dark background with a back button and a Download PDF button. Covers summary, experience, education, skills and certifications.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0d1117;--ink:#e6edf3;--line:#2a313c;--hi:#7ee787}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
 .bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px max(5vw,16px);background:rgba(13,17,23,.94);border-bottom:1px solid var(--line)}
-.bar a,.bar button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--line);background:none;color:var(--ink);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.bar a,.bar button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:#161b22;color:var(--ink);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
 .bar .dl{background:var(--hi);color:#0d1117;border-color:var(--hi)}
-.bar a:hover,.bar button:hover{border-color:var(--hi)}
-.bar a:focus-visible,.bar button:focus-visible{outline:3px solid #58a6ff;outline-offset:2px}
-#msg{font:500 13px "JetBrains Mono",monospace;color:#8b949e}
+.bar a:hover,.bar button:hover{border-color:var(--hi);color:var(--hi)}
+.bar .dl:hover{background:#a5f0ab;border-color:#a5f0ab;color:#0d1117}
+.bar a:focus-visible,.bar button:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+#msg{font:500 14px Inter,sans-serif;color:#9da7b3}
 .wrap{padding:24px max(3vw,12px) 48px;overflow-x:auto}
 .page{width:8.5in;min-height:11in;margin:0 auto;background:#fff;color:#16181d;padding:.42in .5in;font:9.3pt/1.34 Inter,Arial,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.45)}
 .page h1{font:700 23pt/1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0}
@@ -44,6 +45,19 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-u
   .page{box-shadow:none;margin:0;min-height:0;height:11in;overflow:hidden}
 }
 @media(max-width:860px){.page{transform-origin:top left}}
+::selection{background:rgba(126,231,135,.35)}
+.page ::selection{background:#c8f5cc}
+a{text-underline-offset:2px}
+
+/* page transitions: the nav and background hold still, content settles in, achievement titles carry over */
+@view-transition{navigation:auto}
+.bar{view-transition-name:topnav}
+::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+::view-transition-old(root){animation:vt-out .18s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-in .45s cubic-bezier(.16,1,.3,1) both}
+@keyframes vt-out{to{opacity:0;transform:translateY(-6px);filter:blur(3px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(12px);filter:blur(5px)}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*){animation:none}::view-transition-old(root){animation:vt-fade .15s both reverse}::view-transition-new(root){animation:vt-fade .2s both}@keyframes vt-fade{from{opacity:0}}}
 </style>
 </head>
 <body>
