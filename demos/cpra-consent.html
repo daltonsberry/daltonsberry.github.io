@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPRA Consent Platform demo</title>
+<meta name="claude:search" content="An interactive step-by-step walkthrough demo from a personal resume site: CPRA Consent Platform. A dark, code-editor styled page with a numbered step rail, sample data and code panels. Illustrative only, with made-up data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<nav><div class="wrap"><a class="back" href="../index.html#achievements">Go Back</a><span>Demo 3 of 4</span></div></nav>
+<header class="band"><div class="wrap">
+<h1>Capturing Cookie Consent for a Bank, Without Storing Sensitive Data</h1>
+<p class="lede">For a tier-one investment bank, I designed and implemented a CPRA consent solution on OneTrust CMP and UCPM. I built the API integration that captures each visitor&#x27;s cookie preferences, applied data minimization so no sensitive data was retained, and routed consent records into the enterprise data warehouse.</p>
+<div class="meta"><div><b>2 modules</b><span>OneTrust CMP and UCPM</span></div><div><b>0</b><span>sensitive fields stored</span></div><div><b>12 months</b><span>from design to build</span></div></div>
+</div></header>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Walk Through It</h2>
+<div class="stage">
+<div class="ctl" style="margin:0 0 14px"><label class="row"><input type="checkbox" id="gpc" style="width:22px;height:22px"> Browser sends Global Privacy Control</label></div>
+<div class="stepper"><ol class="rail" id="rail"></ol><div class="viz">
+<div class="grid2">
+<div class="panel" style="position:relative;min-height:300px;overflow:hidden"><div style="font-weight:700">Example Bank</div><p class="mini">A sample website.</p><p id="choice" class="mini">No choice made yet.</p>
+<div id="banner" style="position:absolute;left:12px;right:12px;bottom:12px;background:var(--plane);border:1px solid var(--line);border-radius:10px;padding:14px"><b>Your privacy choices</b><p style="margin:6px 0 10px;font-size:15px">We use cookies to run the site, measure use and personalize ads.</p><div class="row"><button class="solid" id="acc">Accept all</button><button id="rej">Reject all</button><button id="perf">Only performance</button></div></div></div>
+<div class="panel"><h3 style="margin-bottom:8px" id="pt">API Call</h3><pre class="log" id="code" style="max-height:260px"></pre></div>
+</div>
+<div class="panel scroll"><h3 style="margin-bottom:8px">Warehouse: consent_events</h3><table><thead><tr><th>visitor_hash</th><th>region</th><th>performance</th><th>targeting</th><th>sale_share</th><th>gpc</th><th>recorded</th></tr></thead><tbody id="wh"><tr><td colspan="7" class="mini">No rows yet.</td></tr></tbody></table></div>
+</div></div>
+<div class="panel did" id="did" data-intro="Make a choice in the sample banner, then press Start to follow it from the API call to the warehouse."><b id="didT"></b><p id="didD"></p></div>
+<div class="ctl"><button class="solid" id="next">Start</button><button id="restart">Start Over</button></div>
+</div>
+<p class="note">An illustrative demo with made-up data that shows the approach. It contains no client systems or data.</p>
+</div></section>
+<section class="band alt"><div class="wrap">
+<h2>What I Did, Step by Step</h2>
+<ol class="steps"><li><b>Visitor Makes a Choice</b>The banner records which cookie categories the visitor allows. A Global Privacy Control signal counts as an opt-out of sale and sharing.</li><li><b>Capture It with the API Call</b>I implemented the call that sends the choice to the consent platform as soon as it&#x27;s made.</li><li><b>Filter Out Sensitive Data</b>Before anything is stored, IP address, browser details and any account identifiers are dropped. The visitor ID is replaced with a one-way hash.</li><li><b>Store the Consent Record</b>The filtered record is saved against the hashed ID so the choice is honored on every visit.</li><li><b>Route to the Warehouse</b>Records flow into a warehouse table, ready for compliance reporting.</li></ol>
+<a class="back" href="../index.html#achievements" style="margin-top:28px">Go Back to All Achievements</a>
+</div></section>
+<footer><div class="wrap"><a href="fabric-platform.html">Previous: Fabric Data Platform</a><a href="portfolio-cleanup.html">Next: Portfolio Relationship Cleanup</a></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+let cur=-1;
+const ST=[["Visitor Makes a Choice", "The banner records which cookie categories the visitor allows. A Global Privacy Control signal counts as an opt-out of sale and sharing."], ["Capture It with the API Call", "I implemented the call that sends the choice to the consent platform as soon as it's made."], ["Filter Out Sensitive Data", "Before anything is stored, IP address, browser details and any account identifiers are dropped. The visitor ID is replaced with a one-way hash."], ["Store the Consent Record", "The filtered record is saved against the hashed ID so the choice is honored on every visit."], ["Route to the Warehouse", "Records flow into a warehouse table, ready for compliance reporting."]];
+
+let ch=null,rows=[];
+const pick=(k)=>{ch=k;$("choice").textContent="Chosen: "+{acc:"Accept all",rej:"Reject all",perf:"Only performance"}[k]};
+$("acc").onclick=()=>pick("acc");$("rej").onclick=()=>pick("rej");$("perf").onclick=()=>pick("perf");
+const purposes=()=>{const g=$("gpc").checked,c=ch||"rej";return{performance:c!=="rej",targeting:c==="acc"&&!g,sale_share:c==="acc"&&!g}};
+const raw=()=>({event:"consent.updated",visitorId:"vst_51c9e2a07",accountEmail:"j.doe@example.com",ipAddress:"203.0.113.24",userAgent:"Mozilla/5.0 (Macintosh...)",pageUrl:"https://example-bank.test/accounts",geo:"US-CA",gpc:$("gpc").checked,purposes:purposes(),timestamp:new Date().toLocaleString()});
+const code=t=>$("code").innerHTML=t;
+const esc=v=>String(v).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const INTRO=$("did").dataset.intro;
+const RESET=()=>{$("pt").textContent="API Call";code("Make a choice in the banner, then press Start.")};
+const drawWh=()=>{$("wh").innerHTML=rows.length?rows.map(r=>`<tr><td>${r.h}</td><td>${r.region}</td>${["performance","targeting","sale_share"].map(k=>`<td><span class="tag ${r.p[k]?"ok":""}">${r.p[k]?"yes":"no"}</span></td>`).join("")}<td>${r.g?"yes":"no"}</td><td>${r.t}</td></tr>`).join(""):'<tr><td colspan="7" class="mini">No rows yet.</td></tr>'};
+let R;
+const STEPS=[
+ {f:()=>{if(!ch)pick("rej");code(esc(`Choice: ${$("choice").textContent.replace("Chosen: ","")}\nGPC signal: ${$("gpc").checked?"on, so targeting and sale/share are forced off":"off"}`))}},
+ {f:()=>{R=raw();$("pt").textContent="API Call: Raw Payload";code(esc("POST /consent/v1/events\n\n"+JSON.stringify(R,null,2)))}},
+ {f:()=>{$("pt").textContent="Filtering Sensitive Fields";const drop=["accountEmail","ipAddress","userAgent","pageUrl"];const lines=JSON.stringify(R,null,2).split("\n").map(l=>{const k=(l.match(/"(\w+)":/)||[])[1];return drop.includes(k)?`<span class="strike">${esc(l)}</span>  <span class="mini">dropped</span>`:k==="visitorId"?`${esc(l)}  <span class="mini">→ hashed</span>`:esc(l)});code(lines.join("\n"))}},
+ {f:()=>{$("pt").textContent="Stored Consent Record";const rec={visitor_hash:"sha256:9f2c…41ab",region:R.geo,gpc:R.gpc,purposes:R.purposes,recorded:R.timestamp};code(esc(JSON.stringify(rec,null,2)+"\n\n// no email, IP, browser or page data kept"))}},
+ {f:()=>{rows.unshift({h:"9f2c…"+(41+rows.length).toString(16),region:R.geo,p:R.purposes,g:R.gpc,t:R.timestamp});drawWh();$("pt").textContent="Routed to Warehouse";code(esc("INSERT INTO consent_events\n  (visitor_hash, region, performance, targeting, sale_share, gpc, recorded)\nVALUES (...);\n\n1 row inserted. Press Start over to record another visitor."))}}
+];
+const _r=RESET;
+
+const paint=()=>{
+  $("rail").innerHTML=ST.map((s,i)=>`<li class="${i<cur?"done":i===cur?"cur":""}"><span>${i<cur?"✓":i+1}</span>${s[0]}</li>`).join("");
+  $("didT").textContent=cur<0?"How This Works":`Step ${cur+1} of ${ST.length}: ${ST[cur][0]}`;
+  $("didD").textContent=cur<0?INTRO:ST[cur][1];
+  $("next").textContent=cur<0?"Start":cur>=ST.length-1?"All Steps Done":"Next Step";
+  $("next").disabled=cur>=ST.length-1;
+};
+$("next").onclick=()=>{if(cur<ST.length-1){cur++;STEPS[cur].f();paint()}};
+$("restart").onclick=()=>{cur=-1;RESET();paint()};
+RESET();paint();
+}
+</script>
+<script src="bgfx.js"></script>
+</body>
+</html>

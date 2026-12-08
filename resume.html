@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dalton Berry resume</title>
+<meta name="claude:search" content="A one-page printable resume for a technology consultant, shown as a white letter-size sheet on a dark background with a back button and a Download PDF button. Covers summary, experience, education, skills and certifications.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1117;--ink:#e6edf3;--line:#2a313c;--hi:#7ee787}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px max(5vw,16px);background:rgba(13,17,23,.94);border-bottom:1px solid var(--line)}
+.bar a,.bar button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--line);background:none;color:var(--ink);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.bar .dl{background:var(--hi);color:#0d1117;border-color:var(--hi)}
+.bar a:hover,.bar button:hover{border-color:var(--hi)}
+.bar a:focus-visible,.bar button:focus-visible{outline:3px solid #58a6ff;outline-offset:2px}
+#msg{font:500 13px "JetBrains Mono",monospace;color:#8b949e}
+.wrap{padding:24px max(3vw,12px) 48px;overflow-x:auto}
+.page{width:8.5in;min-height:11in;margin:0 auto;background:#fff;color:#16181d;padding:.42in .5in;font:9.3pt/1.34 Inter,Arial,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.page h1{font:700 23pt/1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+.role{font:600 10.5pt Inter,sans-serif;color:#1f6f43;margin-top:5px}
+.contact{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;color:#444;font-size:9pt}
+.contact a{color:inherit;text-decoration:none}
+.page h2{font:700 10.5pt "Space Grotesk",Inter,sans-serif;letter-spacing:.01em;margin:10px 0 4px;padding-bottom:2px;border-bottom:1.5px solid #16181d;color:#16181d}
+.page p{margin:0}
+.job{margin-top:6px}
+.jh{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.jh b{font-size:10.2pt}
+.jh span{color:#555;white-space:nowrap;font-size:9pt}
+.sub{color:#444;font-style:italic;margin:1px 0 3px}
+.page ul{margin:2px 0 0;padding-left:1.05em}
+.page li{margin:0 0 2.5px}
+.page li b{font-weight:600}
+.skills{display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
+.skills dt{font-weight:600}
+.skills dd{margin:0}
+@media print{
+  @page{size:letter;margin:0}
+  body{background:#fff}
+  .bar{display:none}
+  .wrap{padding:0}
+  .page{box-shadow:none;margin:0;min-height:0;height:11in;overflow:hidden}
+}
+@media(max-width:860px){.page{transform-origin:top left}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">Back to Site</a><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span id="msg" aria-live="polite"></span><a class="dl" id="dl" href="Dalton_Berry_Resume.pdf" download="Dalton_Berry_Resume.pdf">Download PDF</a></div></div>
+<div class="wrap"><article class="page" id="page">
+<h1>Dalton Berry</h1>
+<div class="role">Technology Consultant · Financial Technology Operations, Data Engineering &amp; Privacy Technology</div>
+<div class="contact"><span>Chicago, IL</span><a href="#" data-em="t">daltonsberry [at] gmail [dot] com</a><a href="https://www.linkedin.com/in/dalton-berry-7697a71a2">linkedin.com/in/dalton-berry-7697a71a2</a></div>
+
+<h2>Summary</h2>
+<p>Technology consultant with five years of experience delivering enterprise solutions for tier-one banks and insurers. Focused on financial technology operations, including Microsoft Fabric data platforms, data operations and privacy technology for CPRA compliance. Bridges business and technology teams by translating operational and regulatory needs into technical solutions, and technical detail into clear business outcomes.</p>
+
+<h2>Experience</h2>
+<div class="job"><div class="jh"><b>Capco · Technology Consultant</b><span>Chicago, IL · Apr 2022 – Present</span></div>
+<p class="sub">Technology, Data and Compliance Delivery for Tier-One Financial Services and Insurance Clients</p>
+<ul>
+<li><b>Enterprise SAP Implementation (Capco Internal), Sep 2025 – Oct 2026:</b> Led end-to-end testing of integrated business processes, validating cost, labor time, regional tax determination and financial totals, and drove defects to resolution ahead of go-live.</li>
+<li><b>Fabric Data Platform (Tier-One Insurer), Jun – Aug 2024:</b> Architected and built a PySpark data platform in Microsoft Fabric ingesting policy data from five insurance carriers through custom APIs; pipelines normalize, enrich, consolidate and validate data, halting ingestion and alerting stakeholders on quality failures.</li>
+<li>Delivered curated data to a lakehouse and warehouse powering Power BI reporting for stakeholders and analysts, with Dev, UAT and Prod environments enabling controlled releases.</li>
+<li><b>Fabric Tenant Migration (Tier-One Insurer), Feb – Mar 2025:</b> Independently migrated the entire Microsoft Fabric tenant and its data processes to a new tenant, introducing architectural improvements and performance optimizations.</li>
+<li><b>CPRA Consent (Tier-One Investment Bank), Sep 2024 – Aug 2025:</b> Designed the architecture and led technical demonstrations for OneTrust CMP and UCPM, then built the consent-capture API integration, applied data minimization so no sensitive data was retained, and routed consent records to the enterprise warehouse.</li>
+<li><b>Application Migration (Tier-One Bank), Jun 2023 – May 2024:</b> Supported a multi-system migration spanning 20+ teams; analyzed macro-driven advisor book reviews and remediated 300+ portfolio accounts, correcting client relationships, records and balances before migration to an upgraded front-end platform.</li>
+<li><b>QA and Data Analysis (Tier-One Insurer), Apr 2022 – May 2023:</b> Designed test plans and executed functional and regression testing, documenting defects and improving software reliability across releases.</li>
+</ul></div>
+<div class="job"><div class="jh"><b>Discover · Software Developer Intern</b><span>Riverwoods, IL · May – Aug 2020</span></div>
+<ul>
+<li>Developed interactive web applications with React.js and designed relational database schemas in SQL to improve data retrieval and storage efficiency.</li>
+<li>Facilitated Agile ceremonies including daily stand-ups, sprint planning and sprint reviews.</li>
+</ul></div>
+
+<h2>Education</h2>
+<div class="jh"><b>Northern Illinois University · B.S. Computer Science (Software Development)</b><span>DeKalb, IL · 2017 – 2021</span></div>
+
+<h2>Skills</h2>
+<dl class="skills">
+<dt>Delivery</dt><dd>QA and regression testing, release management, deployment coordination, business systems analysis, requirements gathering, project management, Agile and Waterfall, Jira</dd>
+<dt>Data</dt><dd>Microsoft Fabric, PySpark, ETL pipeline development, data architecture, lakehouse and warehouse modeling, Power BI, SQL, Python, Snowflake, Apache Spark</dd>
+<dt>Data Ops</dt><dd>Data validation and quality checks, reconciliation, normalization and enrichment, pipeline monitoring and alerting, API ingestion, Dev/UAT/Prod promotion, Excel and VBA macros</dd>
+<dt>Privacy</dt><dd>OneTrust CMP and UCPM, CPRA, regulatory compliance, NIST</dd>
+<dt>Development</dt><dd>JavaScript, React, Git</dd>
+</dl>
+
+<h2>Certifications</h2>
+<p>OneTrust Fellow of Privacy Technology · PrivacyOps, Securiti · DCAM Certified</p>
+</article></div>
+<script>
+{
+const a=document.getElementById("dl"),msg=document.getElementById("msg");
+const dlP=window.claude&&window.claude.use?window.claude.use("downloads"):null;
+a.addEventListener("click",async e=>{
+  if(!dlP)return; // normal hosting: the link downloads the file
+  e.preventDefault();
+  try{
+    const d=await dlP;
+    if(!d){msg.textContent="Download isn't available in this view.";return}
+    const buf=await (await fetch(a.getAttribute("href"))).blob();
+    await d.save({filename:"Dalton_Berry_Resume.pdf",data:buf});
+    msg.textContent="Saved.";
+  }catch(err){msg.textContent=err&&err.code==="declined"?"Download cancelled.":"Couldn't download. Try again."}
+});
+const fit=()=>{const p=document.getElementById("page"),w=document.querySelector(".wrap").clientWidth-24,full=816;
+  if(w<full){const k=w/full;p.style.transform=`scale(${k})`;p.style.marginBottom=`${-(1-k)*p.offsetHeight}px`}else{p.style.transform="";p.style.marginBottom=""}};
+const fitObs=new ResizeObserver(fit);fitObs.observe(document.body);
+}
+</script>
+<script>(()=>{const e=["daltonsberry","gmail.com"].join("\u0040");document.querySelectorAll("[data-em]").forEach(n=>{if(n.dataset.em==="t")n.textContent=e;if(n.tagName==="A")n.href="mailto:"+e});window.__em=e})();</script>
+</body>
+</html>

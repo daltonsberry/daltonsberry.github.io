@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabric Data Platform demo</title>
+<meta name="claude:search" content="An interactive step-by-step walkthrough demo from a personal resume site: Fabric Data Platform. A dark, code-editor styled page with a numbered step rail, sample data and code panels. Illustrative only, with made-up data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<nav><div class="wrap"><a class="back" href="../index.html#achievements">Go Back</a><span>Demo 2 of 4</span></div></nav>
+<header class="band"><div class="wrap">
+<h1>Building a Fabric Data Platform for Five Insurance Carriers</h1>
+<p class="lede">For a tier-one insurer, I architected and built an end-to-end data platform in Microsoft Fabric using PySpark notebooks. Five carriers submit data through custom APIs; the pipeline normalizes, enriches, consolidates and validates it, halting ingestion and alerting stakeholders on quality failures, before loading a lakehouse and warehouse that power Power BI reporting. Dev, UAT and Prod environments let the client release changes with confidence. I later migrated the entire Fabric tenant independently.</p>
+<div class="meta"><div><b>5</b><span>insurance carriers ingested</span></div><div><b>3</b><span>environments: Dev, UAT, Prod</span></div><div><b>PySpark</b><span>in Fabric notebooks</span></div></div>
+</div></header>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Walk Through It</h2>
+<div class="stage">
+<div class="ctl" style="margin:0 0 14px"><label class="row"><input type="checkbox" id="bad" checked style="width:22px;height:22px"> Carrier 3 sends a file with missing policy numbers</label></div>
+<div class="stepper"><ol class="rail" id="rail"></ol><div class="viz">
+<div class="chips" id="stages"></div>
+<div class="grid2">
+<div class="panel"><h3 style="margin-bottom:8px">Carriers</h3><div id="car"></div></div>
+<div class="panel"><h3 style="margin-bottom:8px" id="ptitle">Data Preview</h3><div class="scroll" id="prev"><p class="mini">Nothing received yet.</p></div></div>
+</div>
+<div class="grid2">
+<div class="panel"><h3 style="margin-bottom:8px">Notebook Code</h3><pre class="log" id="code"></pre></div>
+<div class="panel" id="out"><h3 style="margin-bottom:8px">Output</h3><p class="mini">Waiting.</p></div>
+</div>
+</div></div>
+<div class="panel did" id="did" data-intro="Press Start to follow one batch from the carriers&#x27; APIs all the way to the Power BI report. Leave the bad-file switch on to see the pipeline stop, alert stakeholders and resume."><b id="didT"></b><p id="didD"></p></div>
+<div class="ctl"><button class="solid" id="next">Start</button><button id="restart">Start Over</button></div>
+</div>
+<p class="note">An illustrative demo with made-up data that shows the approach. It contains no client systems or data.</p>
+</div></section>
+<section class="band alt"><div class="wrap">
+<h2>What I Did, Step by Step</h2>
+<ol class="steps"><li><b>Receive Data Through the API</b>Each carrier pushes its policy file to an API I built, which lands it in the raw zone of the lakehouse.</li><li><b>Normalize</b>Every carrier names and formats fields differently. PySpark maps them to one schema with consistent types and dates.</li><li><b>Enrich</b>Add derived fields the business needs, like policy term, state from ZIP code and premium band.</li><li><b>Combine</b>Union all five carriers into a single policy table.</li><li><b>Validate</b>Run data quality checks. Any failure stops ingestion and emails the stakeholders with what broke.</li><li><b>Fix and Resume</b>The carrier corrects and resubmits, the checks pass, and the pipeline picks up where it stopped.</li><li><b>Store in Lakehouse and Warehouse</b>Write clean tables to the lakehouse and model fact and dimension tables in the warehouse.</li><li><b>Report in Power BI</b>Power BI connects to the warehouse so stakeholders and analysts can review the data.</li><li><b>Promote Dev to UAT to Prod</b>Changes are built in Dev, tested in UAT, then deployed to Prod through the pipeline.</li></ol>
+<a class="back" href="../index.html#achievements" style="margin-top:28px">Go Back to All Achievements</a>
+</div></section>
+<footer><div class="wrap"><a href="sap-qa.html">Previous: SAP Calculation Testing</a><a href="cpra-consent.html">Next: CPRA Consent Platform</a></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+let cur=-1;
+const ST=[["Receive Data Through the API", "Each carrier pushes its policy file to an API I built, which lands it in the raw zone of the lakehouse."], ["Normalize", "Every carrier names and formats fields differently. PySpark maps them to one schema with consistent types and dates."], ["Enrich", "Add derived fields the business needs, like policy term, state from ZIP code and premium band."], ["Combine", "Union all five carriers into a single policy table."], ["Validate", "Run data quality checks. Any failure stops ingestion and emails the stakeholders with what broke."], ["Fix and Resume", "The carrier corrects and resubmits, the checks pass, and the pipeline picks up where it stopped."], ["Store in Lakehouse and Warehouse", "Write clean tables to the lakehouse and model fact and dimension tables in the warehouse."], ["Report in Power BI", "Power BI connects to the warehouse so stakeholders and analysts can review the data."], ["Promote Dev to UAT to Prod", "Changes are built in Dev, tested in UAT, then deployed to Prod through the pipeline."]];
+
+const C=[["Carrier 1",18420,2.91],["Carrier 2",9875,1.62],["Carrier 3",14210,2.27],["Carrier 4",6302,1.05],["Carrier 5",11640,1.88]];
+const SG=["API","Normalize","Enrich","Combine","Validate","Resume","Lakehouse + warehouse","Power BI","Dev → UAT → Prod"];
+let halted=false;
+const car=(st)=>{$("car").innerHTML=C.map((c,i)=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:7px 0"><span>${c[0]}</span><span class="tag ${st[i]==="bad"?"bad":st[i]?"ok":""}">${st[i]==="bad"?"Halted":st[i]||"Waiting"}</span></div>`).join("")};
+const stage=(k,bad)=>{$("stages").innerHTML=SG.map((s,i)=>`<span class="chip ${i<k?"done":i===k?(bad?"bad":"cur"):""}">${s}</span>`).join("")};
+const tbl=(h,rows)=>`<table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+const out=h=>$("out").innerHTML='<h3 style="margin-bottom:8px">Output</h3>'+h;
+const code=t=>$("code").textContent=t;
+const total=C.reduce((a,c)=>a+c[1],0);
+const INTRO=$("did").dataset.intro;
+const RESET=()=>{halted=false;stage(-1);car([]);$("prev").innerHTML='<p class="mini">Nothing received yet.</p>';$("ptitle").textContent="Data Preview";code("# Fabric notebook code for each step appears here");out('<p class="mini">Waiting.</p>')};
+const STEPS=[
+ {f:()=>{stage(0);car(C.map(()=>"Received"));$("ptitle").textContent="Raw Files as Received";$("prev").innerHTML=tbl(["Carrier","Fields as sent"],[["Carrier 1","PolicyNo, EffDate (MM/DD/YYYY), Prem"],["Carrier 2","policy_id, start_dt (YYYY-MM-DD), premium_usd"],["Carrier 3","POL_NUM, EFFECTIVE, WRITTEN_PREM"]]);
+  code("POST /api/carriers/{carrier_id}/submissions\nContent-Type: application/json\n\n# the API validates auth and file shape,\n# then writes the payload to:\n# lakehouse/Files/raw/{carrier_id}/{yyyy-mm-dd}/");out(`<div class="kpi">${total.toLocaleString()}</div><p class="mini">rows landed in the raw zone from 5 carriers</p>`)}},
+ {f:()=>{stage(1);$("ptitle").textContent="After Normalizing";$("prev").innerHTML=tbl(["policy_id","effective_date","premium"],[["C1-88123","2024-07-01","1,240.00"],["C2-55190","2024-07-03","980.50"],["C3-30412","2024-07-02","2,105.75"]]);
+  code(`MAP = {"PolicyNo":"policy_id","POL_NUM":"policy_id",\n       "EffDate":"effective_date","EFFECTIVE":"effective_date",\n       "Prem":"premium","WRITTEN_PREM":"premium"}\n\ndf = spark.read.json(raw_path)\nfor old, new in MAP.items():\n    if old in df.columns:\n        df = df.withColumnRenamed(old, new)\ndf = (df.withColumn("effective_date", F.coalesce(\n          F.to_date("effective_date","MM/dd/yyyy"),\n          F.to_date("effective_date","yyyy-MM-dd")))\n        .withColumn("premium", F.col("premium").cast("decimal(12,2)")))`);out('<p>All 5 carriers mapped to one schema of 14 fields.</p>')}},
+ {f:()=>{stage(2);$("ptitle").textContent="After Enriching";$("prev").innerHTML=tbl(["policy_id","state","term_months","premium_band"],[["C1-88123","IL","12","1k–2.5k"],["C2-55190","WI","6","500–1k"],["C3-30412","IN","12","1k–2.5k"]]);
+  code(`df = (df.join(zip_to_state, "zip", "left")\n        .withColumn("term_months",\n            F.months_between("expiration_date","effective_date").cast("int"))\n        .withColumn("premium_band", band_udf("premium"))\n        .withColumn("carrier_id", F.lit(carrier_id)))`);out('<p>Added state, policy term, premium band and carrier ID.</p>')}},
+ {f:()=>{stage(3);code(`frames = [spark.table(f"silver.policies_{c}") for c in CARRIERS]\ncombined = reduce(lambda a, b: a.unionByName(b), frames)\ncombined.write.mode("overwrite").saveAsTable("silver.policies_all")`);out(`<div class="kpi">${total.toLocaleString()}</div><p class="mini">rows in one combined policy table</p>`)}},
+ {f:()=>{halted=$("bad").checked;stage(4,halted);car(C.map((_,i)=>halted&&i===2?"bad":"Validated"));
+  code(`checks = {\n  "policy_id present": F.col("policy_id").isNull(),\n  "premium > 0": F.col("premium") <= 0,\n  "valid dates": F.col("effective_date").isNull(),\n}\nfailures = {k: combined.filter(v).count() for k, v in checks.items()}\nif any(failures.values()):\n    notify_stakeholders(failures)   # email via Outlook connector\n    raise PipelineHalted(failures)`);
+  out(halted?'<p><span class="tag bad">Pipeline halted</span></p><pre class="log">To: data-stakeholders\nSubject: Ingestion stopped: Carrier 3\n\n212 rows failed "policy_id present".\nNothing was loaded downstream.\nFix and resubmit, then resume the run.</pre>':'<p><span class="tag ok">All checks passed</span></p><p>No rows failed, so nothing was emailed.</p>')}},
+ {f:()=>{stage(5);car(C.map(()=>"Validated"));code(halted?`# Carrier 3 resubmits through the API\n# re-run validation for that carrier only, then continue\nresume_run(run_id, from_step="validate", carriers=["C3"])`:"# nothing to resume");out(halted?'<p><span class="tag ok">Resumed</span> Carrier 3 resubmitted. 212 rows now pass and the run continued.</p>':'<p>No errors, nothing to fix.</p>')}},
+ {f:()=>{stage(6);code(`combined.write.mode("overwrite").saveAsTable("gold.policies")\n\n-- warehouse (T-SQL)\nINSERT INTO dbo.fact_policy SELECT ... FROM gold.policies;\n-- dims: dim_carrier, dim_state, dim_date, dim_product`);out(tbl(["Where","Table","Rows"],[["Lakehouse","gold.policies",total.toLocaleString()],["Warehouse","dbo.fact_policy",total.toLocaleString()],["Warehouse","dbo.dim_carrier","5"]]))}},
+ {f:()=>{stage(7);code("Power BI semantic model connected to the warehouse (Direct Lake)\nReports: Premium by carrier, Policies by state, Data quality trend");const mx=Math.max(...C.map(c=>c[2]));
+  out(`<p class="mini" style="margin-top:0">Written premium by carrier ($M)</p>`+C.map(c=>`<div style="margin-bottom:8px"><div class="row" style="justify-content:space-between"><span>${c[0]}</span><b>${c[2].toFixed(2)}</b></div><div class="bar"><i style="width:${c[2]/mx*100}%"></i></div></div>`).join(""))}},
+ {f:()=>{stage(9);code("Deployment pipeline: Dev → UAT → Prod\n1. Change built and unit-tested in Dev\n2. Promoted to UAT for client sign-off\n3. Deployed to Prod with environment-specific connections");out('<div class="chips"><span class="chip done">Dev ✓</span><span class="chip done">UAT ✓</span><span class="chip done">Prod ✓</span></div><p style="margin-top:10px">The client can now make changes and push them to production safely.</p>')}}
+];
+
+const paint=()=>{
+  $("rail").innerHTML=ST.map((s,i)=>`<li class="${i<cur?"done":i===cur?"cur":""}"><span>${i<cur?"✓":i+1}</span>${s[0]}</li>`).join("");
+  $("didT").textContent=cur<0?"How This Works":`Step ${cur+1} of ${ST.length}: ${ST[cur][0]}`;
+  $("didD").textContent=cur<0?INTRO:ST[cur][1];
+  $("next").textContent=cur<0?"Start":cur>=ST.length-1?"All Steps Done":"Next Step";
+  $("next").disabled=cur>=ST.length-1;
+};
+$("next").onclick=()=>{if(cur<ST.length-1){cur++;STEPS[cur].f();paint()}};
+$("restart").onclick=()=>{cur=-1;RESET();paint()};
+RESET();paint();
+}
+</script>
+<script src="bgfx.js"></script>
+</body>
+</html>

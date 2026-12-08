@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAP Calculation Testing demo</title>
+<meta name="claude:search" content="An interactive step-by-step walkthrough demo from a personal resume site: SAP Calculation Testing. A dark, code-editor styled page with a numbered step rail, sample data and code panels. Illustrative only, with made-up data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<nav><div class="wrap"><a class="back" href="../index.html#achievements">Go Back</a><span>Demo 1 of 4</span></div></nav>
+<header class="band"><div class="wrap">
+<h1>Proving an SAP Rollout Calculated Everything Correctly</h1>
+<p class="lede">On Capco&#x27;s enterprise SAP implementation (September 2025 to October 2026), I led end-to-end testing of integrated business processes, validating that cost, labor time, regional tax determination and financial totals were calculated correctly before go-live.</p>
+<div class="meta"><div><b>13 months</b><span>Sep 2025 – Oct 2026</span></div><div><b>5</b><span>calculation areas checked</span></div><div><b>End to end</b><span>from order entry to report totals</span></div></div>
+</div></header>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Walk Through It</h2>
+<div class="stage">
+<div class="ctl" style="margin:0 0 14px"><label class="row"><input type="checkbox" id="bug" style="width:22px;height:22px"> Introduce a defect: SAP uses an old tax rate</label><label class="row" for="reg">Region <select id="reg"><option value="0">Illinois</option><option value="1">California</option><option value="2">Texas</option><option value="3">New York</option></select></label></div>
+<div class="stepper"><ol class="rail" id="rail"></ol><div class="viz">
+<div class="grid2">
+<div class="panel"><h3 style="margin-bottom:8px">Sample Order SO-48211</h3><div class="scroll"><table><thead><tr><th>Line</th><th class="n">Qty</th><th class="n">Unit cost</th><th class="n">Labor hrs</th></tr></thead><tbody id="lines"></tbody></table></div><p class="mini" style="margin:8px 0 0">Labor billed at $85/hr. Tax uses each state's base sales tax rate.</p></div>
+<div class="panel"><h3 style="margin-bottom:8px">Report: Orders This Period</h3><div class="scroll"><table><thead><tr><th>Order</th><th>Region</th><th class="n">Total</th></tr></thead><tbody id="rep"></tbody></table></div></div>
+</div>
+<div class="panel scroll"><table><thead><tr><th>Check</th><th class="n">Expected (my calc)</th><th class="n">SAP result</th><th>Status</th></tr></thead><tbody id="chk"></tbody></table></div>
+<pre class="log" id="code"></pre>
+</div></div>
+<div class="panel did" id="did" data-intro="Each scenario was checked against numbers I calculated independently. Press Start to walk through one scenario. Turn on the defect switch to see how a wrong tax rate gets caught."><b id="didT"></b><p id="didD"></p></div>
+<div class="ctl"><button class="solid" id="next">Start</button><button id="restart">Start Over</button></div>
+</div>
+<p class="note">An illustrative demo with made-up data that shows the approach. It contains no client systems or data.</p>
+</div></section>
+<section class="band alt"><div class="wrap">
+<h2>What I Did, Step by Step</h2>
+<ol class="steps"><li><b>Pick the Scenario</b>Choose a real business flow, an order with parts and labor shipped to a region, and set up its test data.</li><li><b>Calculate Expected Results</b>Work out every number independently before touching SAP, so the test has a known right answer.</li><li><b>Run It in SAP</b>Enter the order in SAP and capture what the system calculates at each step.</li><li><b>Check Cost and Time</b>Compare line costs and labor time against the expected values.</li><li><b>Check Region and Taxes</b>Confirm SAP picked the right tax jurisdiction and applied the right rate.</li><li><b>Reconcile Totals</b>Make sure the order total, and the report that sums all orders, match to the cent.</li><li><b>Log Defects and Retest</b>Anything that doesn&#x27;t match gets a defect with steps to reproduce, then a retest after the fix.</li></ol>
+<a class="back" href="../index.html#achievements" style="margin-top:28px">Go Back to All Achievements</a>
+</div></section>
+<footer><div class="wrap"><a href="portfolio-cleanup.html">Previous: Portfolio Relationship Cleanup</a><a href="fabric-platform.html">Next: Fabric Data Platform</a></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+let cur=-1;
+const ST=[["Pick the Scenario", "Choose a real business flow, an order with parts and labor shipped to a region, and set up its test data."], ["Calculate Expected Results", "Work out every number independently before touching SAP, so the test has a known right answer."], ["Run It in SAP", "Enter the order in SAP and capture what the system calculates at each step."], ["Check Cost and Time", "Compare line costs and labor time against the expected values."], ["Check Region and Taxes", "Confirm SAP picked the right tax jurisdiction and applied the right rate."], ["Reconcile Totals", "Make sure the order total, and the report that sums all orders, match to the cent."], ["Log Defects and Retest", "Anything that doesn't match gets a defect with steps to reproduce, then a retest after the fix."]];
+
+const RG=[["Illinois",.0625],["California",.0725],["Texas",.0625],["New York",.04]],OLD=[.0600,.0700,.0600,.04];
+const L=[["Pump assembly",4,1240,6],["Valve kit",12,86.5,2],["Install service",1,0,14]];
+const others=[["SO-48207","Texas",18342.11],["SO-48209","California",9410.5]];
+let st={},fixed=false;
+const usd=v=>"$"+v.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const calc=(rate)=>{const cost=L.reduce((a,l)=>a+l[1]*l[2],0),hrs=L.reduce((a,l)=>a+l[3],0),labor=hrs*85,sub=cost+labor,tax=Math.round(sub*rate*100)/100;return{cost,hrs,labor,sub,tax,total:sub+tax}};
+const view=()=>{const r=+$("reg").value,E=calc(RG[r][1]),bad=$("bug").checked&&!fixed&&r!==3,S=calc(bad?OLD[r]:RG[r][1]);
+$("lines").innerHTML=L.map(l=>`<tr><td>${l[0]}</td><td class="n">${l[1]}</td><td class="n">${usd(l[2])}</td><td class="n">${l[3]}</td></tr>`).join("");
+const rows=[["Parts cost",usd(E.cost),usd(S.cost),"c"],["Labor time and cost",E.hrs+" hrs, "+usd(E.labor),S.hrs+" hrs, "+usd(S.labor),"c"],["Tax region",RG[r][0],RG[r][0],"t"],["Tax rate",(RG[r][1]*100).toFixed(2)+"%",((bad?OLD[r]:RG[r][1])*100).toFixed(2)+"%","t"],["Tax amount",usd(E.tax),usd(S.tax),"t"],["Order total",usd(E.total),usd(S.total),"o"],["Report total (3 orders)",usd(E.total+others[0][2]+others[1][2]),usd(S.total+others[0][2]+others[1][2]),"o"]];
+const show={c:st.cmpC,t:st.cmpT,o:st.cmpO};
+$("chk").innerHTML=rows.map(x=>{const ok=x[1]===x[2],shown=show[x[3]];return `<tr><td>${x[0]}</td><td class="n">${st.exp?x[1]:"–"}</td><td class="n">${st.run?x[2]:"–"}</td><td>${shown?`<span class="tag ${ok?"ok":"bad"}">${ok?"Match":"Mismatch"}</span>`:""}</td></tr>`}).join("");
+$("rep").innerHTML=[...others,["SO-48211",RG[r][0],st.run?S.total:null]].map(o=>`<tr><td>${o[0]}</td><td>${o[1]}</td><td class="n">${o[2]==null?"–":usd(o[2])}</td></tr>`).join("");
+return{E,S,bad}};
+const code=t=>$("code").textContent=t;
+const INTRO=$("did").dataset.intro;
+const RESET=()=>{st={};fixed=false;view();code("-- Test script output will appear here");};
+const STEPS=[
+ {f:()=>{view();code("Scenario: Order to cash, mixed parts and labor\nTest data: 3 lines, region = "+RG[+$("reg").value][0])}},
+ {f:()=>{st.exp=1;const v=view().E;code(`Expected (independent calc)\nparts  = Σ qty × unit cost        = ${usd(v.cost)}\nlabor  = ${v.hrs} hrs × $85            = ${usd(v.labor)}\ntax    = (parts + labor) × rate  = ${usd(v.tax)}\ntotal  = ${usd(v.total)}`)}},
+ {f:()=>{st.run=1;view();code("Ran transaction VA01 (create sales order) and VF01 (billing)\nCaptured pricing, tax and totals from SAP")}},
+ {f:()=>{st.cmpC=1;view();code("Cost and time: parts and labor lines compared")}},
+ {f:()=>{st.cmpT=1;const v=view();code(v.bad?"Tax check FAILED: SAP applied an outdated rate for "+RG[+$("reg").value][0]:"Tax region and rate match")}},
+ {f:()=>{st.cmpO=1;const v=view();code(v.bad?"Totals FAILED: the tax difference flows into the order total and the report":"Order total and report roll-up match to the cent")}},
+ {f:()=>{const v=view();if(v.bad){fixed=true;view();code("Logged DEF-1042: wrong tax rate in condition record\nSeverity: Critical (customer-facing totals)\nFix: tax condition record updated\nRetest: all checks match")}else code("No defects. Scenario passed and was added to the regression suite.")}}
+];
+$("reg").onchange=()=>{if(cur>=0)STEPS[cur].f();else view()};$("bug").onchange=$("reg").onchange;
+
+const paint=()=>{
+  $("rail").innerHTML=ST.map((s,i)=>`<li class="${i<cur?"done":i===cur?"cur":""}"><span>${i<cur?"✓":i+1}</span>${s[0]}</li>`).join("");
+  $("didT").textContent=cur<0?"How This Works":`Step ${cur+1} of ${ST.length}: ${ST[cur][0]}`;
+  $("didD").textContent=cur<0?INTRO:ST[cur][1];
+  $("next").textContent=cur<0?"Start":cur>=ST.length-1?"All Steps Done":"Next Step";
+  $("next").disabled=cur>=ST.length-1;
+};
+$("next").onclick=()=>{if(cur<ST.length-1){cur++;STEPS[cur].f();paint()}};
+$("restart").onclick=()=>{cur=-1;RESET();paint()};
+RESET();paint();
+}
+</script>
+<script src="bgfx.js"></script>
+</body>
+</html>

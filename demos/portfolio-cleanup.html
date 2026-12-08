@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Relationship Cleanup demo</title>
+<meta name="claude:search" content="An interactive step-by-step walkthrough demo from a personal resume site: Portfolio Relationship Cleanup. A dark, code-editor styled page with a numbered step rail, sample data and code panels. Illustrative only, with made-up data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<nav><div class="wrap"><a class="back" href="../index.html#achievements">Go Back</a><span>Demo 4 of 4</span></div></nav>
+<header class="band"><div class="wrap">
+<h1>Cleaning Up Advisor Books Before a Front-End Upgrade</h1>
+<p class="lede">At a tier-one bank, within an application migration spanning more than 20 teams, I remediated 300+ portfolio accounts. Advisor books were processed through a macro; I analyzed the output and ensured every investment account, balance and relationship was aligned to the correct client before the data moved to an upgraded front-end platform.</p>
+<div class="meta"><div><b>300+</b><span>accounts reviewed</span></div><div><b>20+</b><span>teams in the wider migration</span></div><div><b>Every</b><span>relationship checked before loading</span></div></div>
+</div></header>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Walk Through It</h2>
+<div class="stage">
+<div class="ctl" style="margin:0 0 14px"><label class="row" for="adv">Advisor book <select id="adv"><option value="0">Advisor A</option><option value="1">Advisor B</option></select></label></div>
+<div class="stepper"><ol class="rail" id="rail"></ol><div class="viz">
+<div class="panel scroll"><h3 style="margin-bottom:8px" id="tt">Advisor Book</h3><table><thead><tr><th>Account</th><th>Owner on account</th><th>Linked to client</th><th class="n">Value</th><th>Finding</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="grid2"><div class="panel"><h3 style="margin-bottom:8px">Macro and Analysis</h3><pre class="log" id="code"></pre></div><div class="panel" id="out"><h3 style="margin-bottom:8px">Upgraded Front-End Tool</h3><p class="mini">Not loaded yet.</p></div></div>
+</div></div>
+<div class="panel did" id="did" data-intro="Pick an advisor&#x27;s book and press Start to follow it from the macro to the new front-end tool."><b id="didT"></b><p id="didD"></p></div>
+<div class="ctl"><button class="solid" id="next">Start</button><button id="restart">Start Over</button></div>
+</div>
+<p class="note">An illustrative demo with made-up data that shows the approach. It contains no client systems or data.</p>
+</div></section>
+<section class="band alt"><div class="wrap">
+<h2>What I Did, Step by Step</h2>
+<ol class="steps"><li><b>Pull the Advisor&#x27;s Book</b>Export every account the advisor manages, with the client each one is linked to.</li><li><b>Run the Macro</b>The macro compares account owners, client links and values and flags anything that doesn&#x27;t line up.</li><li><b>Analyze the Flags</b>Review each flag to decide what&#x27;s actually wrong: a wrong client link, a missing household link, a duplicate, or a value that doesn&#x27;t match.</li><li><b>Fix the Relationships</b>Move each account under its correct client and correct the records.</li><li><b>Verify the Numbers</b>Check each client&#x27;s total against the source before signing off the book.</li><li><b>Load into the New Tool</b>The clean book is inserted into the upgraded front-end tool, coordinated with the other teams on the migration.</li></ol>
+<a class="back" href="../index.html#achievements" style="margin-top:28px">Go Back to All Achievements</a>
+</div></section>
+<footer><div class="wrap"><a href="cpra-consent.html">Previous: CPRA Consent Platform</a><a href="sap-qa.html">Next: SAP Calculation Testing</a></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+let cur=-1;
+const ST=[["Pull the Advisor's Book", "Export every account the advisor manages, with the client each one is linked to."], ["Run the Macro", "The macro compares account owners, client links and values and flags anything that doesn't line up."], ["Analyze the Flags", "Review each flag to decide what's actually wrong: a wrong client link, a missing household link, a duplicate, or a value that doesn't match."], ["Fix the Relationships", "Move each account under its correct client and correct the records."], ["Verify the Numbers", "Check each client's total against the source before signing off the book."], ["Load into the New Tool", "The clean book is inserted into the upgraded front-end tool, coordinated with the other teams on the migration."]];
+
+const B=[[["40-1182","Maria Lopez","Maria Lopez",182400],["40-1183","Maria Lopez","Daniel Lopez",64250],["40-1190","Daniel Lopez","Daniel Lopez",91300],["40-1201","Chen Family Trust","Wei Chen",410000],["40-1202","Wei Chen","Wei Chen",77820],["40-1202","Wei Chen","Wei Chen",77820],["40-1215","Priya Shah","",23100]],
+[["52-3301","Tom Becker","Tom Becker",132000],["52-3302","Becker Holdings LLC","Tom Becker",508700],["52-3310","Ana Ruiz","Tom Becker",45600],["52-3311","Ana Ruiz","Ana Ruiz",88300],["52-3320","Sam Ortiz","Sam Ortiz",61200]]];
+const usd=v=>"$"+v.toLocaleString();
+let A,st;
+const find=(a,i,arr)=>{if(arr.findIndex(x=>x[0]===a[0])!==i)return"Duplicate account";if(!a[2])return"No client link";if(a[1]!==a[2]&&!/Trust|LLC/.test(a[1]))return"Linked to wrong client";if(/Trust|LLC/.test(a[1]))return"Entity needs its own client record";return""};
+const draw=()=>{$("tb").innerHTML=A.map(a=>`<tr class="${a.gone?"dim":""}"><td>${a.r[0]}</td><td>${a.r[1]}</td><td>${a.r[2]||"–"}</td><td class="n">${usd(a.r[3])}</td><td>${st>=1&&a.f?`<span class="tag ${a.fixed?"ok":"bad"}">${a.fixed?"Fixed: "+a.fix:a.f}</span>`:st>=1?'<span class="tag ok">OK</span>':""}</td></tr>`).join("")};
+const code=t=>$("code").textContent=t;
+const INTRO=$("did").dataset.intro;
+const RESET=()=>{st=0;const b=B[+$("adv").value];A=b.map((r,i)=>({r:[...r],f:"",fixed:false}));$("tt").textContent="Advisor Book: "+$("adv").selectedOptions[0].text;draw();code("Waiting.");$("out").innerHTML='<h3 style="margin-bottom:8px">Upgraded Front-End Tool</h3><p class="mini">Not loaded yet.</p>'};
+const STEPS=[
+ {f:()=>{code(`Exported ${A.length} accounts from the advisor's book`)}},
+ {f:()=>{st=1;A.forEach((a,i)=>a.f=find(a.r,i,A.map(x=>x.r)));draw();code("Relationship check macro (simplified)\nFor Each acct In book\n  If CountIf(acct.id) > 1 Then flag \"Duplicate\"\n  If acct.client = \"\" Then flag \"No client link\"\n  If acct.owner <> acct.client Then flag \"Wrong client\"\nNext\n\n"+A.filter(a=>a.f).length+" of "+A.length+" accounts flagged")}},
+ {f:()=>{const c={};A.forEach(a=>{if(a.f)c[a.f]=(c[a.f]||0)+1});code("Analysis\n"+Object.entries(c).map(([k,v])=>`${v} × ${k}`).join("\n")+"\n\nEach flag checked against account paperwork\nbefore deciding on the fix.")}},
+ {f:()=>{A.forEach(a=>{if(!a.f)return;a.fixed=true;if(a.f==="Duplicate account"){a.gone=true;a.fix="removed duplicate"}else if(a.f==="No client link"){a.r[2]=a.r[1];a.fix="linked to "+a.r[1]}else if(a.f==="Linked to wrong client"){a.r[2]=a.r[1];a.fix="moved to "+a.r[1]}else{a.fix="new client record, linked to "+a.r[2]+" household";a.r[2]=a.r[1]}});draw();code("Relationships corrected. Every account now sits under its owner.")}},
+ {f:()=>{const by={};A.filter(a=>!a.gone).forEach(a=>by[a.r[2]]=(by[a.r[2]]||0)+a.r[3]);code("Client totals vs source\n"+Object.entries(by).map(([k,v])=>`${k.padEnd(20)} ${usd(v).padStart(10)}  ✓`).join("\n"))}},
+ {f:()=>{const by={};A.filter(a=>!a.gone).forEach(a=>(by[a.r[2]]=by[a.r[2]]||[]).push(a.r));$("out").innerHTML='<h3 style="margin-bottom:8px">Upgraded Front-End Tool</h3>'+Object.entries(by).map(([k,v])=>`<div style="border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px"><div class="row" style="justify-content:space-between"><b>${k}</b><span>${usd(v.reduce((s,x)=>s+x[3],0))}</span></div><div class="mini">${v.map(x=>x[0]).join(", ")}</div></div>`).join("");code("Book signed off and inserted into the new tool.")}}
+];
+$("adv").onchange=()=>{cur=-1;RESET();paint()};
+
+const paint=()=>{
+  $("rail").innerHTML=ST.map((s,i)=>`<li class="${i<cur?"done":i===cur?"cur":""}"><span>${i<cur?"✓":i+1}</span>${s[0]}</li>`).join("");
+  $("didT").textContent=cur<0?"How This Works":`Step ${cur+1} of ${ST.length}: ${ST[cur][0]}`;
+  $("didD").textContent=cur<0?INTRO:ST[cur][1];
+  $("next").textContent=cur<0?"Start":cur>=ST.length-1?"All Steps Done":"Next Step";
+  $("next").disabled=cur>=ST.length-1;
+};
+$("next").onclick=()=>{if(cur<ST.length-1){cur++;STEPS[cur].f();paint()}};
+$("restart").onclick=()=>{cur=-1;RESET();paint()};
+RESET();paint();
+}
+</script>
+<script src="bgfx.js"></script>
+</body>
+</html>
