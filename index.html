@@ -41,7 +41,7 @@ a{color:inherit;text-underline-offset:3px}
 html{scrollbar-color:var(--line) var(--bg);accent-color:var(--accent);caret-color:var(--accent)}
 .when,.eh span,#tl text{font-variant-numeric:tabular-nums}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,20px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px)}
 .mute{color:var(--mute)}
 .small{font-size:var(--t-small)}
 
@@ -179,6 +179,33 @@ nav{view-transition-name:topnav}
 .win h3{transition:color .15s}
 .win:hover h3{color:var(--accent)}
 @media(prefers-reduced-motion:reduce){::view-transition-group(*){animation:none}::view-transition-old(root){animation:vt-fade .15s both reverse}::view-transition-new(root){animation:vt-fade .2s both}@keyframes vt-fade{from{opacity:0}}}
+
+/* hero skill hexagon */
+.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:var(--s4);align-items:center}
+.hexmap{margin:0;justify-self:end;width:100%;max-width:440px}
+.hexmap figcaption{text-align:center;color:var(--mute);font-size:var(--t-small);margin-top:var(--s2)}
+#hexmap{width:100%;height:auto;display:block;overflow:visible;font:500 13px var(--fb)}
+#hexmap .ring{transform-origin:220px 200px;animation:spin 60s linear infinite}
+#hexmap .v{cursor:pointer}
+#hexmap .v text{fill:var(--mute);transition:fill .2s}
+#hexmap .v circle.dot{transition:r .2s}
+#hexmap .v:hover text,#hexmap .v.on text{fill:var(--ink)}
+#hexmap .v:hover circle.dot,#hexmap .v.on circle.dot{r:9}
+#hexmap .spoke{transition:stroke-opacity .25s}
+#hexmap .v:focus{outline:none}
+#hexmap .v:focus-visible circle.halo{stroke:var(--accent);stroke-width:2}
+@media(max-width:960px){.hgrid{grid-template-columns:1fr}.hexmap{display:none}}
+
+/* section rail for wide screens */
+.rail{position:fixed;left:max(20px,calc((100vw - 1240px)/2 - 150px));top:50%;transform:translateY(-50%);z-index:4;display:none;flex-direction:column;gap:4px}
+.rail a{display:flex;align-items:center;gap:10px;padding:6px 8px;color:var(--mute);text-decoration:none;font-size:var(--t-small);border-radius:6px;transition:color .2s}
+.rail .hx{width:9px;height:10px;background:var(--line);transition:background .2s,transform .2s}
+.rail a:hover{color:var(--ink)}
+.rail a:hover .hx{background:var(--mute)}
+.rail a[aria-current=true]{color:var(--ink)}
+.rail a[aria-current=true] .hx{background:var(--accent);transform:scale(1.3)}
+@media(min-width:1560px){.rail{display:flex}}
+@media(prefers-reduced-motion:reduce){#hexmap .ring{animation:none}}
 </style>
 </head>
 <body>
@@ -194,7 +221,7 @@ nav{view-transition-name:topnav}
   </div>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
+<header class="hero" id="top"><div class="wrap hgrid"><div>
   <h1 class="name">Dalton Berry<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ee787"/><stop offset="1" stop-color="#79c0ff"/></linearGradient></defs><g class="spin"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="none" stroke="url(#mg)" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="4" r="6" fill="#7ee787"/><circle cx="90" cy="73" r="6" fill="#79c0ff"/><circle cx="10" cy="73" r="6" fill="#79c0ff"/></g><polygon points="50,26 71,38 71,62 50,74 29,62 29,38" fill="url(#mg)" opacity=".9"/></svg></h1>
   <p class="tag">Technology consultant in financial services. I connect business needs to the data platforms, integrations and compliance systems that banks and insurers run on.</p>
   <div class="meta"><span><i class="hx" aria-hidden="true"></i><span class="open">Open to new opportunities</span></span><span>Chicago, IL</span><span>5 years at Capco</span></div>
@@ -202,7 +229,10 @@ nav{view-transition-name:topnav}
     <a class="btn primary" href="#contact">Get in Touch</a>
     <a class="btn" href="resume.html">View Resume</a>
   </div>
+  </div>
+  <figure class="hexmap" aria-label="Six skill groups. Select one to highlight it on the timeline and skills list."><svg id="hexmap" viewBox="0 0 440 400"></svg><figcaption>Select a skill group to highlight it in my career and skills.</figcaption></figure>
 </div></header>
+<aside class="rail" aria-label="Sections"><a href="#top" data-s="top"><i class="hx" aria-hidden="true"></i><span>Top</span></a><a href="#about" data-s="about"><i class="hx" aria-hidden="true"></i><span>About</span></a><a href="#experience" data-s="experience"><i class="hx" aria-hidden="true"></i><span>Experience</span></a><a href="#achievements" data-s="achievements"><i class="hx" aria-hidden="true"></i><span>Achievements</span></a><a href="#career" data-s="career"><i class="hx" aria-hidden="true"></i><span>Career</span></a><a href="#skills" data-s="skills"><i class="hx" aria-hidden="true"></i><span>Skills</span></a><a href="#contact" data-s="contact"><i class="hx" aria-hidden="true"></i><span>Contact</span></a></aside>
 
 <section id="about"><div class="wrap">
   <div class="sh"><i class="hx" aria-hidden="true"></i><h2>About Me</h2></div>
@@ -320,13 +350,38 @@ document.getElementById("sk").innerHTML=skills.map(s=>`<div class="sg" data-g="$
 const leg=document.getElementById("leg");
 leg.innerHTML=Object.entries(G).map(([k,v])=>`<button type="button" data-k="${k}" style="--c:${v[1]}" aria-pressed="false">${hx()}${esc(v[0])}</button>`).join("");
 const sel=new Set();let hov=null;const actSet=()=>{const a=new Set(sel);if(hov)a.add(hov);return a};
-const sync=()=>{document.querySelectorAll("[data-k]").forEach(b=>{b.setAttribute("aria-pressed",String(sel.has(b.dataset.k)));b.classList.toggle("hov",b.dataset.k===hov&&!sel.has(b.dataset.k))});const A=actSet();document.querySelectorAll(".sg").forEach(d=>{d.classList.toggle("on",A.has(d.dataset.g));d.classList.toggle("off",A.size>0&&!A.has(d.dataset.g))});draw()};
+const sync=()=>{document.querySelectorAll("[data-k]").forEach(b=>{b.setAttribute("aria-pressed",String(sel.has(b.dataset.k)));b.classList.toggle("hov",b.dataset.k===hov&&!sel.has(b.dataset.k))});const A=actSet();document.querySelectorAll(".sg").forEach(d=>{d.classList.toggle("on",A.has(d.dataset.g));d.classList.toggle("off",A.size>0&&!A.has(d.dataset.g))});draw();if(typeof hmSync==="function")hmSync()};
 const setAct=k=>{sel.has(k)?sel.delete(k):sel.add(k);sync()};
 const show=k=>{hov=k;sync()};
 leg.addEventListener("pointerover",e=>{const b=e.target.closest("[data-k]");if(b&&e.pointerType==="mouse")show(b.dataset.k)});
 leg.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")show(null)});
 leg.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)setAct(b.dataset.k)});
 document.getElementById("sk").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)setAct(b.dataset.k)});
+
+// hero skill hexagon: six vertices, one per skill group, wired to the same selection as the legend
+const hm=document.getElementById("hexmap");
+const keys=Object.keys(G),cx=220,cy=200,Rr=140;
+const pt=(k,r)=>{const a=-Math.PI/2+k*Math.PI/3;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+const poly=r=>keys.map((_,k)=>pt(k,r).join(",")).join(" ");
+let h=`<defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ee787"/><stop offset="1" stop-color="#79c0ff"/></linearGradient></defs>`;
+h+=`<g class="ring"><polygon points="${poly(Rr+22)}" fill="none" stroke="var(--line)" stroke-dasharray="3 7"/></g>`;
+h+=`<polygon points="${poly(Rr)}" fill="none" stroke="url(#hg)" stroke-width="1.5" stroke-opacity=".7"/>`;
+h+=keys.map((k,i)=>{const[x,y]=pt(i,Rr);return`<line class="spoke" data-s="${k}" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${G[k][1]}" stroke-opacity=".25"/>`}).join("");
+h+=`<polygon points="${poly(34)}" fill="url(#hg)" opacity=".9"/>`;
+h+=keys.map((k,i)=>{const[x,y]=pt(i,Rr),[lx,ly]=pt(i,Rr+30),anc=Math.abs(lx-cx)<4?"middle":lx>cx?"start":"end",dy=ly<cy-60?-4:ly>cy+60?14:5;
+  const words=G[k][0].split(" "),mid=Math.ceil(words.length/2),l1=words.length>2?words.slice(0,mid).join(" "):G[k][0],l2=words.length>2?words.slice(mid).join(" "):"";
+  return`<g class="v" data-k="${k}" tabindex="0" role="button" aria-pressed="false" aria-label="${esc(G[k][0])}"><circle class="halo" cx="${x}" cy="${y}" r="16" fill="transparent"/><circle class="dot" cx="${x}" cy="${y}" r="6" fill="${G[k][1]}"/><text x="${lx}" y="${ly+dy-(l2&&ly<cy-60?16:0)}" text-anchor="${anc}">${esc(l1)}${l2?`<tspan x="${lx}" dy="16">${esc(l2)}</tspan>`:""}</text></g>`}).join("");
+hm.innerHTML=h;
+hm.addEventListener("click",e=>{const v=e.target.closest(".v");if(v)setAct(v.dataset.k)});
+hm.addEventListener("keydown",e=>{const v=e.target.closest(".v");if(v&&(e.key==="Enter"||e.key===" ")){e.preventDefault();setAct(v.dataset.k)}});
+hm.addEventListener("pointerover",e=>{const v=e.target.closest(".v");if(v&&e.pointerType==="mouse")show(v.dataset.k)});
+hm.addEventListener("pointerout",e=>{const v=e.target.closest(".v");if(v&&e.pointerType==="mouse"&&!v.contains(e.relatedTarget))show(null)});
+const hmSync=()=>{const A=actSet();hm.querySelectorAll(".v").forEach(v=>v.classList.toggle("on",A.has(v.dataset.k)));hm.querySelectorAll(".spoke").forEach(l=>l.setAttribute("stroke-opacity",A.has(l.dataset.s)?".9":A.size?".1":".25"))};
+
+// section rail: mark the section in view
+const rl=[...document.querySelectorAll(".rail a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)rl.forEach(a=>a.setAttribute("aria-current",String(a.dataset.s===e.target.id)))})},{rootMargin:"-45% 0px -50% 0px"});
+rl.forEach(a=>{const t=document.getElementById(a.dataset.s);if(t)io.observe(t)});
 const cp=document.getElementById("copy");
 cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(window.__em);cp.textContent="Copied"}catch(e){cp.textContent="Copy Failed"}setTimeout(()=>cp.textContent="Copy Email",1800)});
 
